@@ -113,7 +113,7 @@ jobs:
             -archivePath "build/${{ inputs.target }}.xcarchive" \
             AAPS_MARKETING_VERSION="$MV" \
             AAPS_BUILD_NUMBER="$BN" \
-            INFOPLIST_KEY_CFBundleDisplayName="$(DN)" \
+            INFOPLIST_KEY_CFBundleDisplayName="$DN" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -217,7 +217,7 @@ jobs:
             -archivePath "build/${{ inputs.target }}.xcarchive" \
             AAPS_MARKETING_VERSION="$MV" \
             AAPS_BUILD_NUMBER="$BN" \
-            INFOPLIST_KEY_CFBundleDisplayName="$(DN)" \
+            INFOPLIST_KEY_CFBundleDisplayName="$DN" \
             -allowProvisioningUpdates \
             archive
 
