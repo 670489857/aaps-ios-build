@@ -13,6 +13,11 @@ on:
         required: false
         default: "4.0.1"
         type: string
+      display_name:
+        description: "主屏图标下的名字（同时决定关于对话框标题里的 App 名）"
+        required: false
+        default: "AAPSClient-小羊"
+        type: string
       target:
         description: "哪个 App"
         required: true
@@ -97,7 +102,9 @@ jobs:
           MV="${{ inputs.marketing_version }}"
           MV="${MV:-${{ inputs.aaps_ref }}}"
           BN="$(date -u +%Y%m%d%H%M)"
-          echo "marketing=$MV build=$BN"
+          DN="${{ inputs.display_name }}"
+          DN="${DN:-AAPSClient}"
+          echo "marketing=$MV build=$BN name=$DN"
           xcodebuild \
             -project AndroidAPS/ios/app/AAPSClient.xcodeproj \
             -scheme "${{ inputs.target }}" \
@@ -106,6 +113,7 @@ jobs:
             -archivePath "build/${{ inputs.target }}.xcarchive" \
             AAPS_MARKETING_VERSION="$MV" \
             AAPS_BUILD_NUMBER="$BN" \
+            INFOPLIST_KEY_CFBundleDisplayName="$(DN)" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -198,7 +206,9 @@ jobs:
           MV="${{ inputs.marketing_version }}"
           MV="${MV:-${{ inputs.aaps_ref }}}"
           BN="$(date -u +%Y%m%d%H%M)"
-          echo "marketing=$MV build=$BN"
+          DN="${{ inputs.display_name }}"
+          DN="${DN:-AAPSClient}"
+          echo "marketing=$MV build=$BN name=$DN"
           xcodebuild \
             -project AndroidAPS/ios/app/AAPSClient.xcodeproj \
             -scheme "${{ inputs.target }}" \
@@ -207,6 +217,7 @@ jobs:
             -archivePath "build/${{ inputs.target }}.xcarchive" \
             AAPS_MARKETING_VERSION="$MV" \
             AAPS_BUILD_NUMBER="$BN" \
+            INFOPLIST_KEY_CFBundleDisplayName="$(DN)" \
             -allowProvisioningUpdates \
             archive
 
