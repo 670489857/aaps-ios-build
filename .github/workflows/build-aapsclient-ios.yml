@@ -48,6 +48,13 @@ jobs:
           ref: ${{ inputs.aaps_ref }}
           path: AndroidAPS
 
+      - name: 应用自定义补丁
+        run: |
+          set -euxo pipefail
+          curl -sSLo /tmp/custom.patch "https://raw.githubusercontent.com/670489857/aaps-ios-build/main/patches/xiaoyang-label.patch"
+          git -C AndroidAPS apply -v /tmp/custom.patch
+          grep -n "小羊同学" AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewChipsColumn.kt
+
       - name: 安装 JDK 21
         uses: actions/setup-java@v4
         with:
@@ -126,6 +133,13 @@ jobs:
           repository: nightscout/AndroidAPS
           ref: ${{ inputs.aaps_ref }}
           path: AndroidAPS
+
+      - name: 应用自定义补丁
+        run: |
+          set -euxo pipefail
+          curl -sSLo /tmp/custom.patch "https://raw.githubusercontent.com/670489857/aaps-ios-build/main/patches/xiaoyang-label.patch"
+          git -C AndroidAPS apply -v /tmp/custom.patch
+          grep -n "小羊同学" AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewChipsColumn.kt
 
       - name: 安装 JDK 21
         uses: actions/setup-java@v4
