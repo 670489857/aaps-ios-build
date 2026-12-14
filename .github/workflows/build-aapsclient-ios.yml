@@ -38,7 +38,7 @@ permissions:
 jobs:
   unsigned:
     if: inputs.mode == 'unsigned'
-    runs-on: macos-15
+    runs-on: macos-14
     timeout-minutes: 180
     steps:
       - name: 拉取 AndroidAPS 4.0.0 源码
@@ -127,7 +127,7 @@ jobs:
 
   signed:
     if: inputs.mode == 'signed'
-    runs-on: macos-15
+    runs-on: macos-14
     timeout-minutes: 180
     steps:
       - name: 拉取 AndroidAPS 4.0.0 源码
