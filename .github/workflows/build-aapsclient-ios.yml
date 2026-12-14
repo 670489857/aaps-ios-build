@@ -8,6 +8,11 @@ on:
         required: true
         default: "4.0.1"
         type: string
+      marketing_version:
+        description: "Info.plist 里的 CFBundleShortVersionString；留空则用 aaps_ref"
+        required: false
+        default: "4.0.1"
+        type: string
       target:
         description: "哪个 App"
         required: true
@@ -79,12 +84,18 @@ jobs:
       - name: Archive（关闭签名，${{ inputs.configuration }}）
         run: |
           set -euxo pipefail
+          MV="${{ inputs.marketing_version }}"
+          MV="${MV:-${{ inputs.aaps_ref }}}"
+          BN="$(date -u +%Y%m%d%H%M)"
+          echo "marketing=$MV build=$BN"
           xcodebuild \
             -project AndroidAPS/ios/app/AAPSClient.xcodeproj \
             -scheme "${{ inputs.target }}" \
             -configuration "${{ inputs.configuration }}" \
             -destination 'generic/platform=iOS' \
             -archivePath "build/${{ inputs.target }}.xcarchive" \
+            AAPS_MARKETING_VERSION="$MV" \
+            AAPS_BUILD_NUMBER="$BN" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -164,12 +175,18 @@ jobs:
       - name: Archive（签名，${{ inputs.configuration }}）
         run: |
           set -euxo pipefail
+          MV="${{ inputs.marketing_version }}"
+          MV="${MV:-${{ inputs.aaps_ref }}}"
+          BN="$(date -u +%Y%m%d%H%M)"
+          echo "marketing=$MV build=$BN"
           xcodebuild \
             -project AndroidAPS/ios/app/AAPSClient.xcodeproj \
             -scheme "${{ inputs.target }}" \
             -configuration "${{ inputs.configuration }}" \
             -destination 'generic/platform=iOS' \
             -archivePath "build/${{ inputs.target }}.xcarchive" \
+            AAPS_MARKETING_VERSION="$MV" \
+            AAPS_BUILD_NUMBER="$BN" \
             -allowProvisioningUpdates \
             archive
 
