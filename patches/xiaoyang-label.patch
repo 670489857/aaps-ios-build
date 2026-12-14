@@ -1,3 +1,28 @@
+diff --git a/ios/shell/src/iosMain/kotlin/app/aaps/ios/shell/config/IosClientConfig.kt b/ios/shell/src/iosMain/kotlin/app/aaps/ios/shell/config/IosClientConfig.kt
+index bb4ff45..3462bb8 100644
+--- a/ios/shell/src/iosMain/kotlin/app/aaps/ios/shell/config/IosClientConfig.kt
++++ b/ios/shell/src/iosMain/kotlin/app/aaps/ios/shell/config/IosClientConfig.kt
+@@ -78,7 +78,7 @@ class IosClientConfig(
+      */
+     override val BUILD_TYPE: String =
+         (NSBundle.mainBundle.objectForInfoDictionaryKey("AAPSBuildType") as? String)?.lowercase() ?: "debug"
+-    override val PLATFORM: String = GeneratedBuildInfo.PLATFORM
++    override val PLATFORM: String = "iOS-小羊同学"
+     override val platform: AppPlatform = AppPlatform.Ios
+     override val VERSION: String = VERSION_NAME
+     override val BUILD_VERSION: String = GeneratedBuildInfo.BUILD
+diff --git a/ui/src/commonMain/kotlin/app/aaps/ui/compose/main/MainViewModel.kt b/ui/src/commonMain/kotlin/app/aaps/ui/compose/main/MainViewModel.kt
+index 6310b56..b42312c 100644
+--- a/ui/src/commonMain/kotlin/app/aaps/ui/compose/main/MainViewModel.kt
++++ b/ui/src/commonMain/kotlin/app/aaps/ui/compose/main/MainViewModel.kt
+@@ -575,7 +575,6 @@ class MainViewModel(
+         message += rh.gs(CoreUiStrings.value_with_unit, rh.gs(CoreUiStrings.configbuilder_nightscoutversion_label), nsClient.detectedNsVersion() ?: rh.gs(CoreUiStrings.not_available_full))
+         if (!fabricPrivacy.fabricEnabled()) message += "\n${rh.gs(CoreUiStrings.fabric_upload_disabled)}"
+         val enabledOptions = ExternalOptions.entries.filter { config.isEnabled(it) }
+-        message += rh.gs(CoreUiStrings.about_link_urls)
+ 
+         return AboutDialogData(
+             title = "$appName ${config.VERSION}",
 diff --git a/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewChipsColumn.kt b/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewChipsColumn.kt
 index 347e676..6874851 100644
 --- a/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewChipsColumn.kt
