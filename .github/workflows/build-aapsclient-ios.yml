@@ -54,6 +54,9 @@ jobs:
           curl -sSLo /tmp/custom.patch "https://raw.githubusercontent.com/670489857/aaps-ios-build/main/patches/xiaoyang-label.patch"
           git -C AndroidAPS apply -v /tmp/custom.patch
           grep -n "小羊同学" AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewChipsColumn.kt
+          # app/build.gradle.kts 在 master 分支上会拒绝“有未提交改动”的工作区，补丁必须落成提交
+          git -C AndroidAPS -c user.name=build -c user.email=build@local commit -am "ci: apply custom patch"
+          git -C AndroidAPS status --porcelain
 
       - name: 安装 JDK 21
         uses: actions/setup-java@v4
@@ -140,6 +143,9 @@ jobs:
           curl -sSLo /tmp/custom.patch "https://raw.githubusercontent.com/670489857/aaps-ios-build/main/patches/xiaoyang-label.patch"
           git -C AndroidAPS apply -v /tmp/custom.patch
           grep -n "小羊同学" AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewChipsColumn.kt
+          # app/build.gradle.kts 在 master 分支上会拒绝“有未提交改动”的工作区，补丁必须落成提交
+          git -C AndroidAPS -c user.name=build -c user.email=build@local commit -am "ci: apply custom patch"
+          git -C AndroidAPS status --porcelain
 
       - name: 安装 JDK 21
         uses: actions/setup-java@v4
